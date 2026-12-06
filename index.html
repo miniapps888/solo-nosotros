@@ -492,7 +492,7 @@ dialog::backdrop{background:rgba(35,56,43,.55)}
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">La biblioteca</span>
-      <h2 class="sec-title">Una biblioteca, siete conversaciones</h2>
+      <h2 class="sec-title">Una biblioteca, ocho conversaciones</h2>
       <p class="sec-lead">Todas las colecciones viven en una sola app. Compras los mazos que quieras y aparecen desbloqueados en tu biblioteca.</p>
     </div>
 
@@ -765,7 +765,8 @@ const CHECKOUT = {
   amigos:   'https://pay.hotmart.com/V108621739P?checkoutMode=10',
   brindemos:'https://pay.hotmart.com/A108621776B?checkoutMode=10',
   conocete: 'https://pay.hotmart.com/REEMPLAZAR_CONOCETE',
-  ninos:    'https://pay.hotmart.com/REEMPLAZAR_CUENTAME'
+  ninos:    'https://pay.hotmart.com/REEMPLAZAR_CUENTAME',
+  colegas:  'https://pay.hotmart.com/N108824234D?checkoutMode=10'
 };
 
 /* =========================================================
@@ -779,7 +780,8 @@ const COLECCIONES = [
   { id:'amigos',    nombre:'Entre amigos',                     icono:'bocadillo',tono:'t-turquesa', para:'Para amigos de años que siempre terminan platicando de lo mismo.',     trae:'55 tarjetas', precio:149, disponible:true },
   { id:'brindemos', nombre:'Brindemos por nosotros',           icono:'destello', tono:'t-coral',    para:'Para cumpleaños, aniversarios y cualquier celebración.',             trae:'55 tarjetas', precio:149, disponible:true },
   { id:'conocete',  nombre:'Conócete sin filtro',              icono:'hoja',     tono:'t-verde',    para:'Para saber qué piensas de verdad. A solas o con alguien de confianza.', trae:'55 tarjetas', precio:149, disponible:false },
-  { id:'ninos',     nombre:'Cuéntame, te escucho',             icono:'tren',     tono:'t-turquesa', para:'Para un adulto y un niño, en dos niveles: de 4 a 7 y de 8 a 12 años.',  trae:'72 preguntas y 3 especiales', precio:149, disponible:false }
+  { id:'ninos',     nombre:'Cuéntame, te escucho',             icono:'tren',     tono:'t-turquesa', para:'Para un adulto y un niño, en dos niveles: de 4 a 7 y de 8 a 12 años.',  trae:'72 preguntas y 3 especiales', precio:149, disponible:false },
+  { id:'colegas',   nombre:'Entre colegas',                    icono:'maletin',  tono:'t-coral',    para:'Para equipos de trabajo: la posada, el cierre de año o una junta de equipo.', trae:'55 tarjetas', precio:149, disponible:true }
 ];
 
 /* =========================================================
@@ -795,8 +797,9 @@ const ICON = {
   hoja:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39 C 8.5 24, 19 11, 40 8.5 C 41 26, 29 38.5, 9 39 Z" fill="#397451"/><path d="M10.5 37.5 C 18 30, 26 21.5, 35 13" fill="none" stroke="#FFFAF0" stroke-width="2.2" stroke-linecap="round"/></svg>',
   tren:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="7" r="2.8" fill="#E8B23A"/><path d="M7 31 L 7 23 C 7 21, 8.5 20, 10.5 20 L 11 20 L 11 14 C 11 13, 11.7 12.5, 12.5 12.5 L 15.5 12.5 C 16.3 12.5, 17 13, 17 14 L 17 20 L 27 20 L 27 13 C 27 11.8, 27.8 11, 29 11 L 39 11 C 40.2 11, 41 11.8, 41 13 L 41 31 C 41 32.2, 40.2 33, 39 33 L 9 33 C 7.8 33, 7 32.2, 7 31 Z" fill="#4FAE9B"/><rect x="30.5" y="14.5" width="7" height="6" rx="1.6" fill="#FFFAF0"/><circle cx="15" cy="36.5" r="4.6" fill="#397451"/><circle cx="33" cy="36.5" r="4.6" fill="#397451"/></svg>'
 };
+ICON.maletin = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17.5 14 L 17.5 11 C 17.5 9.3, 18.8 8, 20.5 8 L 27.5 8 C 29.2 8, 30.5 9.3, 30.5 11 L 30.5 14" fill="none" stroke="#397451" stroke-width="3.2" stroke-linecap="round"/><path d="M6.5 18 C 6.5 15.6, 8.3 13.8, 10.7 13.8 L 37.3 13.8 C 39.7 13.8, 41.5 15.6, 41.5 18 L 41.5 35.5 C 41.5 37.9, 39.7 39.7, 37.3 39.7 L 10.7 39.7 C 8.3 39.7, 6.5 37.9, 6.5 35.5 Z" fill="#E85D4A"/><path d="M6.8 24.5 C 16 27.6, 32 27.6, 41.2 24.5" fill="none" stroke="#FFFAF0" stroke-width="2" stroke-linecap="round" opacity=".9"/><rect x="20.6" y="23.2" width="6.8" height="6" rx="1.8" fill="#F3C64E"/></svg>';
 ICON['pino-crema-xl'] = ICON['pino-crema'];
-const ORDEN = ['pino','flor','corazon','bocadillo','destello','hoja','tren'];
+const ORDEN = ['pino','flor','corazon','bocadillo','destello','hoja','tren','maletin'];
 
 function fillIcons(){
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = ICON[el.dataset.icon] || ''; });
